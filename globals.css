@@ -1,0 +1,63 @@
+import { useState } from "react";
+
+export default function Home() {
+  const [lang, setLang] = useState("it");
+
+  const t = {
+    it: {
+      title: "Servizio NCC & Tour Dolomiti",
+      hero: "Servizi premium nelle Dolomiti",
+      desc: "Trasferimenti privati e tour esclusivi con comfort e stile.",
+      btn1: "Prenota ora",
+      btn2: "Scopri i tour",
+      services: "Servizi",
+      contact: "Contatti"
+    },
+    en: {
+      title: "Chauffeur Service & Dolomites Tours",
+      hero: "Premium services in the Dolomites",
+      desc: "Private transfers and exclusive tours with comfort and style.",
+      btn1: "Book now",
+      btn2: "Explore tours",
+      services: "Services",
+      contact: "Contact"
+    }
+  };
+
+  return (
+    <div className="container">
+      <header className="header">
+        <h1>DFP TRAVELS</h1>
+        <p>{t[lang].title}</p>
+        <div className="lang">
+          <button onClick={()=>setLang("it")}>IT</button>
+          <button onClick={()=>setLang("en")}>EN</button>
+        </div>
+      </header>
+
+      <section className="hero">
+        <h2>{t[lang].hero}</h2>
+        <p>{t[lang].desc}</p>
+        <div className="buttons">
+          <a className="btn gold" href="https://wa.me/390000000000">{t[lang].btn1}</a>
+          <a className="btn light" href="#services">{t[lang].btn2}</a>
+        </div>
+      </section>
+
+      <section id="services">
+        <h2>{t[lang].services}</h2>
+        <div className="grid">
+          <div className="card">Transfer aeroporti</div>
+          <div className="card">Tour Dolomiti</div>
+          <div className="card">Servizi luxury</div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>{t[lang].contact}</h2>
+        <p>Email: info@dfptravels.com</p>
+        <p>Telefono: +39 000 000 0000</p>
+      </section>
+    </div>
+  );
+}
